@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisgaclip: find a channel's viral videos and download only those</title>
+<meta name="description" content="Windows app that shows a channel's above-average videos and finds the best moments of a video to download as vertical clips. Start free.">
+<link rel="canonical" href="https://xhbarbosa.github.io/fisgaclip-releases/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://xhbarbosa.github.io/fisgaclip-releases/">
+<link rel="alternate" hreflang="en" href="https://xhbarbosa.github.io/fisgaclip-releases/en/">
+<link rel="alternate" hreflang="x-default" href="https://xhbarbosa.github.io/fisgaclip-releases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Fisgaclip">
+<meta property="og:url" content="https://xhbarbosa.github.io/fisgaclip-releases/en/">
+<meta property="og:title" content="Fisgaclip: hook the viral videos of any channel">
+<meta property="og:description" content="Analyze channels, download the viral videos and turn a video's best moments into vertical clips. Windows app.">
+<meta property="og:image" content="https://xhbarbosa.github.io/fisgaclip-releases/assets/kiwify-600x500.png">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Fisgaclip, a Windows app that finds a channel's viral videos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0D11">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Fisgaclip",
+  "url": "https://xhbarbosa.github.io/fisgaclip-releases/en/",
+  "description": "Windows app that analyzes video channels and profiles, compares each video with the channel's average and downloads the ones that went viral. It also finds the best moments of a video and downloads 9:16 vertical clips.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "inLanguage": ["en", "pt-BR"],
+  "downloadUrl": "https://github.com/xhbarbosa/fisgaclip-releases/releases/latest/download/Fisgaclip-Setup.exe",
+  "screenshot": "https://xhbarbosa.github.io/fisgaclip-releases/assets/app-analise.png",
+  "offers": [
+    { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "BRL" },
+    { "@type": "Offer", "name": "Pro Monthly", "price": "29.90", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/SldO3hC" },
+    { "@type": "Offer", "name": "Pro Yearly", "price": "239.90", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/OvbxfeK" }
+  ]
+}
+</script>
+<link rel="icon" href="../assets/favicon.ico">
+<style>
+  @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(../assets/fonts/inter-400.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(../assets/fonts/inter-500.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(../assets/fonts/inter-600.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(../assets/fonts/inter-700.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(../assets/fonts/inter-800.woff2) format("woff2"); }
+  :root {
+    --bg: #0C0D11; --bg2: #101117; --card: #15161D; --card2: #1C1E27; --line: #242632;
+    --text: #EEEFF3; --sub: #A3A6B4; --muted: #6C6F80;
+    --brand: #7C5CFF; --brand2: #C05CFF; --ok: #3DD68C; --warn: #F5B841; --hot: #FF6B4A;
+    --radius: 16px; --max: 1160px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .grad { background: linear-gradient(90deg, #9B87FF, #D38BFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* navegacao */
+  header.nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(12,13,17,.75); border-bottom: 1px solid rgba(36,38,50,.6); }
+  .nav .wrap { display: flex; align-items: center; height: 68px; gap: 28px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.2px; }
+  .logo-mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--brand), var(--brand2)); display: grid; place-items: center; }
+  .nav nav { display: flex; gap: 24px; margin-left: auto; font-size: 14.5px; color: var(--sub); }
+  .nav nav a { white-space: nowrap; }
+  .nav nav a:hover { color: var(--text); }
+  .lang { font-size: 13px; font-weight: 700; color: var(--sub); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; letter-spacing: .4px; }
+  .lang:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 22px; border-radius: 11px; font-weight: 600; font-size: 15px; border: 1px solid transparent; cursor: pointer; transition: transform .15s, opacity .15s, background .15s; white-space: nowrap; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-brand { background: var(--brand); color: #fff; }
+  .btn-brand:hover { background: #8D71FF; }
+  .btn-ghost { background: var(--card2); border-color: var(--line); color: var(--text); }
+  .btn-sm { height: 38px; padding: 0 16px; font-size: 14px; }
+
+  /* hero */
+  .hero { position: relative; padding: 56px 0 40px; overflow: hidden; }
+  .hero .wrap { position: relative; text-align: center; }
+  h1 { font-size: clamp(56px, 9vw, 120px); line-height: .95; letter-spacing: -.035em; margin: 0 auto 22px; font-weight: 800; }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--sub); max-width: 680px; margin: 0 auto; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+
+  /* antes -> depois */
+  .compare { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 44px; }
+  .compare .box { display: flex; align-items: baseline; gap: 12px; border-radius: 14px; padding: 16px 26px; text-align: left; }
+  .compare .box b { font-size: 40px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; white-space: nowrap; }
+  .compare .before { background: var(--card); }
+  .compare .before b { color: #5D6070; }
+  .compare .before span { color: var(--sub); }
+  .compare .after { background: linear-gradient(180deg, rgba(124,92,255,.25), var(--card)); border: 1px solid rgba(124,92,255,.5); }
+  .compare .after span { color: #C9BEFF; }
+  .compare svg { flex: none; }
+
+  .shot { position: relative; margin: 72px auto 0; max-width: 1000px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(124,92,255,.5); box-shadow: 0 -20px 120px -20px rgba(124,92,255,.45); }
+  .shot img { width: 100%; }
+
+  .platforms { padding: 36px 0 12px; text-align: center; color: var(--muted); font-size: 14px; }
+  .platforms .names { display: flex; gap: 12px 30px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-weight: 600; color: var(--sub); font-size: 16px; }
+
+  section { padding: 88px 0; }
+  .eyebrow { color: #A894FF; font-weight: 600; font-size: 13.5px; letter-spacing: .6px; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -.9px; margin: 10px 0 14px; font-weight: 800; }
+  .center { text-align: center; }
+  .center .lead { margin-bottom: 0; }
+
+  /* para quem */
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .card h3 { margin: 14px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--sub); font-size: 15px; }
+  .ico { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: rgba(124,92,255,.14); font-size: 20px; }
+
+  /* recursos */
+  .feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; padding: 34px 0; }
+  .feature.rev { grid-template-columns: 1.25fr 1fr; }
+  .feature.rev .text { order: 2; }
+  .feature h3 { font-size: 28px; letter-spacing: -.5px; margin: 8px 0 12px; line-height: 1.2; }
+  .feature p { color: var(--sub); margin: 0 0 16px; }
+  .feature ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .feature li { padding-left: 28px; position: relative; color: var(--text); font-size: 15.5px; }
+  .feature li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 6px; background: rgba(61,214,140,.15); color: var(--ok); font-size: 12px; display: grid; place-items: center; font-weight: 700; }
+  .frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+
+  /* passos */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; counter-reset: s; }
+  .step { counter-increment: s; }
+  .step::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand2)); font-weight: 800; }
+
+  /* planos */
+  #planos { background: linear-gradient(180deg, transparent, rgba(124,92,255,.06) 30%, transparent); }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; position: relative; }
+  .plan .name { font-weight: 700; font-size: 17px; }
+  .plan .price { white-space: nowrap; font-size: clamp(28px, 2.6vw, 36px); font-weight: 800; letter-spacing: -1px; margin: 14px 0 0; }
+  .plan .price small { font-size: 15px; font-weight: 500; color: var(--sub); letter-spacing: 0; }
+  .plan .per { color: var(--sub); font-size: 14px; min-height: 22px; }
+  .plan ul { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; gap: 9px; align-content: start; font-size: 14.5px; color: var(--sub); flex: 1; }
+  .plan li::before { content: "✓  "; color: var(--ok); font-weight: 700; }
+  .plan li.no::before { content: "—  "; color: var(--muted); }
+  .plan .btn { width: 100%; }
+  .plan.best { border-color: rgba(124,92,255,.7); background: linear-gradient(180deg, rgba(124,92,255,.14), var(--card) 45%); box-shadow: 0 30px 80px -40px rgba(124,92,255,.8); }
+  .tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  .save { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 700; color: var(--ok); background: rgba(61,214,140,.12); padding: 2px 8px; border-radius: 6px; vertical-align: middle; }
+  .guarantee { display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 36px; color: var(--sub); font-size: 15px; text-align: left; }
+  .guarantee .seal { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--ok); display: grid; place-items: center; color: var(--ok); font-weight: 800; font-size: 13px; line-height: 1; text-align: center; flex: none; }
+
+  /* duvidas */
+  .faq { max-width: 820px; margin: 40px auto 0; display: grid; gap: 10px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 22px; }
+  summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-size: 22px; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 18px; color: var(--sub); font-size: 15px; }
+
+  /* roadmap */
+  #roadmap { scroll-margin-top: 68px; }
+  .roadmap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 820px; margin: 44px auto 0; }
+  .idea { display: inline-block; color: #C9BEFF; background: rgba(124,92,255,.14); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+
+  .final { text-align: center; border-radius: 24px; padding: 64px 28px; background: radial-gradient(120% 140% at 50% 0%, rgba(124,92,255,.35), var(--card) 60%); border: 1px solid rgba(124,92,255,.35); }
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 13.5px; }
+  footer .row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a:hover { color: var(--text); }
+  footer .legal { margin-top: 18px; max-width: 860px; line-height: 1.55; }
+
+  @media (max-width: 960px) {
+    .plans { row-gap: 28px; }
+    .feature, .feature.rev { grid-template-columns: 1fr; gap: 24px; }
+    .feature.rev .text { order: 0; }
+  }
+  @media (max-width: 860px) {
+    .nav .wrap { gap: 14px; }
+    .nav nav { gap: 14px; }
+  }
+  @media (max-width: 720px) {
+    .nav nav { display: none; }
+    .nav .btn { margin-left: auto; }
+    .hero { padding-top: 36px; }
+    .compare { flex-direction: column; gap: 10px; margin-top: 32px; }
+    .compare .box { width: 100%; justify-content: center; flex-wrap: wrap; }
+    .compare svg { transform: rotate(90deg); }
+    .shot { margin-top: 44px; }
+    .who, .steps, .plans, .roadmap { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .wrap { padding: 0 16px; }
+    .btn { width: 100%; }
+    .nav .btn { width: auto; }
+    .guarantee { flex-direction: column; text-align: center; }
+  }
+  .cookie-bar { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin: 0 auto; z-index: 50; display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: var(--card2); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.45); font-size: 14px; color: var(--sub); }
+  .cookie-bar[hidden] { display: none; }
+  .cookie-bar p { flex: 1; }
+  .cookie-bar a { color: var(--text); text-decoration: underline; }
+  .cookie-bar .btn { width: auto; }
+  @media (max-width: 640px) { .cookie-bar { flex-direction: column; align-items: stretch; } .cookie-bar .btn { width: 100%; } }
+</style>
+<script>
+  // Rastreamento de anuncios. Preencha o ID e a tag passa a carregar sozinha.
+  // GOOGLE_TAG_ID: "AW-XXXXXXXXXX" (Google Ads > Metas > Conversoes > detalhes da tag)
+  var GOOGLE_TAG_ID = "";
+  // ADS_CHECKOUT_LABEL: rotulo da conversao "Clique no checkout" (ex.: "AbCdEf123")
+  var ADS_CHECKOUT_LABEL = "";
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    var consented = false;
+    function loadTag() {
+      if (consented || !GOOGLE_TAG_ID) return;
+      consented = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_TAG_ID;
+      document.head.appendChild(s);
+      gtag("js", new Date());
+      gtag("config", GOOGLE_TAG_ID);
+    }
+    function stored() { try { return localStorage.getItem("fc_consent"); } catch (e) { return null; } }
+    function store(v) { try { localStorage.setItem("fc_consent", v); } catch (e) {} }
+    function clearCookies() {
+      document.cookie.split(";").forEach(function (c) {
+        var name = c.split("=")[0].trim();
+        if (/^_(ga|gcl|gid)/.test(name)) document.cookie = name + "=; Max-Age=0; path=/";
+      });
+    }
+    function askConsent() {
+      var bar = document.getElementById("cookie-bar");
+      if (!bar) return;
+      bar.hidden = false;
+      document.getElementById("cookie-yes").onclick = function () { store("yes"); bar.hidden = true; loadTag(); };
+      document.getElementById("cookie-no").onclick = function () {
+        var wasOn = consented;
+        store("no");
+        bar.hidden = true;
+        clearCookies();
+        if (wasOn) location.reload();
+      };
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      var saved = stored();
+      var link = document.getElementById("cookie-open");
+      if (link && GOOGLE_TAG_ID) {
+        link.hidden = false;
+        link.onclick = function (e) { e.preventDefault(); askConsent(); };
+      }
+      if (saved === "yes") return loadTag();
+      if (saved === "no" || !GOOGLE_TAG_ID) return;
+      askConsent();
+    });
+    var PLANS = { SldO3hC: ["mensal", 29.9], OvbxfeK: ["anual", 239.9] };
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || !GOOGLE_TAG_ID) return;
+      var href = a.getAttribute("href");
+      var m = href.match(/kiwify\.com\.br\/([A-Za-z0-9]+)/);
+      if (m && PLANS[m[1]]) {
+        gtag("event", "begin_checkout", { currency: "BRL", value: PLANS[m[1]][1], items: [{ item_name: "Pro " + PLANS[m[1]][0] }] });
+        if (ADS_CHECKOUT_LABEL) gtag("event", "conversion", { send_to: GOOGLE_TAG_ID + "/" + ADS_CHECKOUT_LABEL, value: PLANS[m[1]][1], currency: "BRL" });
+      } else if (/Fisgaclip-Setup\.exe/.test(href)) {
+        gtag("event", "download_app");
+      }
+    }, true);
+  })();
+</script>
+
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.5M4.6 7 8 10.3 11.4 7M3.5 13.2h9"/></svg></span>Fisgaclip</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="btn btn-brand btn-sm" href="https://github.com/xhbarbosa/fisgaclip-releases/releases/latest/download/Fisgaclip-Setup.exe">Download free</a>
+    <a class="lang" href="../" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Hook the virals.</h1>
+      <p class="lead">Analyze any YouTube channel or TikTok profile and download only the videos that performed. A Windows app.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="https://github.com/xhbarbosa/fisgaclip-releases/releases/latest/download/Fisgaclip-Setup.exe">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
+          Download free for Windows
+        </a>
+        <a class="btn btn-ghost" href="#pricing">See Pro plans</a>
+      </div>
+      <div class="compare">
+        <div class="box before"><b>452</b><span>videos to watch</span></div>
+        <svg width="40" height="20" viewBox="0 0 40 20" fill="none" stroke="#7C5CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h34M28 3l8 7-8 7"/></svg>
+        <div class="box after"><b>9 virals</b><span>5x the average, ready to download</span></div>
+      </div>
+      <div class="shot"><img src="../assets/app-analise.png" alt="A channel analysis in Fisgaclip: 452 videos, 8.2M average views and 9 virals" width="1280" height="900" fetchpriority="high"></div>
+    </div>
+  </div>
+
+  <div class="platforms">
+    <div class="wrap">
+      Works with links from
+      <div class="names"><span>YouTube</span><span>TikTok</span><span>Instagram</span><span>X (Twitter)</span><span>Twitch</span><span>1,000+ sites</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap center">
+      <div class="eyebrow">Who it's for</div>
+      <h2>Made for people who live on content</h2>
+      <p class="lead">Stop scrolling the feed trying to guess what worked. See the numbers and go straight to what matters.</p>
+      <div class="who" style="text-align:left">
+        <div class="card"><div class="ico">✂️</div><h3>Clip editors</h3><p>Trade hunting through the timeline for a list: paste the link of a video or an ended live stream, pick from the moments most likely to go viral and download clips ready for Shorts, TikTok and Reels.</p></div>
+        <div class="card"><div class="ico">📊</div><h3>Social media managers and agencies</h3><p>Study competitors and references: total views, average per video, virals and a spreadsheet ready for the client report.</p></div>
+        <div class="card"><div class="ico">🎬</div><h3>Creators</h3><p>Understand what performs on your own channel, keep a backup of your videos and repurpose the best ones on other platforms.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="padding-top:20px">
+    <div class="wrap">
+      <div class="feature">
+        <div class="text">
+          <div class="eyebrow">Best moments · Free trial</div>
+          <h3>Turn a long video into clips ready to post</h3>
+          <p>Stop hunting for moments in the timeline. Paste the link of a video or an ended live stream, see the moments most likely to go viral and download the ones you choose.</p>
+          <ul>
+            <li>Clips cut on full sentences, 30, 60 or 90 seconds long</li>
+            <li>Rare, Epic and Legendary badges, and “Legendary only” picks the strongest</li>
+            <li>See a frame of each YouTube clip before downloading</li>
+            <li>Vertical 9:16 at 1080x1920, ready for Shorts, TikTok and Reels</li>
+            <li>Frame each vertical clip on the left, center or right</li>
+            <li>Burned-in captions, in 3 styles*</li>
+            <li>No watermark</li>
+          </ul>
+          <p style="font-size:13.5px;margin:16px 0 0">*Captions depend on the video having a transcript on YouTube. Without one, the clip comes out without captions. Captions follow the video's language. The badges are an estimate, not a guarantee that the clip will go viral. Use content that is yours or that you are allowed to use.</p>
+          <a class="btn btn-brand" href="#pricing" style="margin-top:18px">I want clips with Pro</a>
+        </div>
+        <div class="frame"><img src="../assets/melhores-momentos.png" alt="Best moments panel with sample clips from a sample channel, each with a frame of the moment, a Legendary, Epic or Rare badge and L, C and R framing buttons, next to a phone showing a captioned vertical clip" loading="lazy" width="1280" height="900"></div>
+      </div>
+
+      <div class="feature rev">
+        <div class="text">
+          <div class="eyebrow">Profile analysis</div>
+          <h3>A whole channel's numbers on one screen</h3>
+          <p>Paste the link of a profile, or even of a single video: Fisgaclip finds the author and reads all of their videos.</p>
+          <ul>
+            <li>Total views, average per video and followers</li>
+            <li>Ranking from most to least viewed</li>
+            <li>Performance badge: Viral (5x the average), Well above, Above average</li>
+            <li>Export everything to a spreadsheet</li>
+          </ul>
+        </div>
+        <div class="frame"><img src="../assets/app-analise.png" alt="Channel analysis screen with ranking and statistics" loading="lazy" width="1280" height="900"></div>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <div class="eyebrow">Videos × Shorts</div>
+          <h3>Shorts no longer skew your analysis</h3>
+          <p>Shorts and long videos have different audiences and numbers. On YouTube, each type gets its own average, ranking and list of virals.</p>
+          <ul>
+            <li>All · Videos · Shorts filter</li>
+            <li>“Top 5%”, “Top 10%” and “Virals only” in one click</li>
+            <li>Downloads split into Videos/ and Shorts/ folders</li>
+          </ul>
+        </div>
+        <div class="frame"><img src="../assets/app-shorts.png" alt="Shorts filter with the top 10% most viewed selected" loading="lazy" width="1280" height="900"></div>
+      </div>
+
+      <div class="feature rev">
+        <div class="text">
+          <div class="eyebrow">Download queue</div>
+          <h3>Download many at once and keep working</h3>
+          <p>Each download shows progress, speed and time left. Nothing is downloaded twice, and each channel gets its own folder.</p>
+          <ul>
+            <li>Video as MP4 (up to 4K) or audio only as MP3</li>
+            <li>Files that play on any phone, TV and editor</li>
+            <li>Subtitles, chapters and “just a section” of the video</li>
+          </ul>
+        </div>
+        <div class="frame"><img src="../assets/app-downloads.png" alt="Download queue with progress" loading="lazy" width="1280" height="900"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="wrap center">
+      <div class="eyebrow">How it works</div>
+      <h2>From link to organized folder in 3 steps</h2>
+      <div class="steps" style="text-align:left">
+        <div class="card step"><h3>Install</h3><p>Download the Windows installer. The first time, the app sets everything up on its own in about 1 minute and shows a quick tutorial.</p></div>
+        <div class="card step"><h3>Paste the link</h3><p>Of a video, playlist or profile. Just copy it, and the app notices the link and opens the right platform's tab.</p></div>
+        <div class="card step"><h3>Analyze and download</h3><p>See who went viral, choose the Top % you want and download. Everything goes to the channel's folder, sorted by performance. With Pro, turn a video into clips ready to post.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap center">
+      <div class="eyebrow">Pricing</div>
+      <h2>Start free. Subscribe when you need more.</h2>
+      <p class="lead">Single videos are free forever, and you can try clips without paying. Pro unlocks clips with no minute limit, analysis and bulk downloads.</p>
+      <div class="plans" style="text-align:left">
+        <div class="card plan">
+          <div class="name">Free</div>
+          <div class="price">R$ 0</div>
+          <div class="per">forever</div>
+          <ul>
+            <li>Unlimited single videos</li>
+            <li>MP4 up to 4K or MP3</li>
+            <li>Subtitles and sections</li>
+            <li>Try Best moments on 3 videos, with up to 3 clips each</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/xhbarbosa/fisgaclip-releases/releases/latest/download/Fisgaclip-Setup.exe">Download free</a>
+        </div>
+        <div class="card plan">
+          <div class="name">Pro Monthly</div>
+          <div class="price">R$ 29.90<small> /month</small></div>
+          <div class="per">cancel anytime</div>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Unlimited Best moments: vertical clips ready to post</li>
+            <li>Profile and channel analysis</li>
+            <li>Videos × Shorts kept apart</li>
+            <li>Top % and virals only</li>
+            <li>Whole profiles and playlists</li>
+            <li>Up to 2 computers</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://pay.kiwify.com.br/SldO3hC">Subscribe monthly</a>
+        </div>
+        <div class="card plan best">
+          <span class="tag">Best value</span>
+          <div class="name">Pro Yearly <span class="save">−33%</span></div>
+          <div class="price">R$ 239.90<small> /year</small></div>
+          <div class="per">works out to R$ 19.99/month</div>
+          <ul>
+            <li>Everything in Pro Monthly</li>
+            <li>Lowest price per month</li>
+            <li>Up to 2 computers</li>
+          </ul>
+          <a class="btn btn-brand" href="https://pay.kiwify.com.br/OvbxfeK">Subscribe yearly</a>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--sub);margin:20px 0 0">Prices are in Brazilian reais (R$, BRL). Payment is handled by Kiwify, a Brazilian checkout, and the checkout page is in Portuguese.</p>
+      <div class="guarantee">
+        <div class="seal">7<br>DAYS</div>
+        <div><b style="color:var(--text)">7-day no-questions-asked guarantee.</b> Not happy? Request a refund through Kiwify within 7 days and we give back 100% of what you paid.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:40px">
+    <div class="wrap center">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently asked questions</h2>
+      <div class="faq" style="text-align:left">
+        <details><summary>Is the app in English?</summary><p>Yes. Fisgaclip opens in English when Windows is set to a language other than Portuguese. You can switch between English and Portuguese anytime in Settings › Language.</p></details>
+        <details><summary>Does it work on Mac or on my phone?</summary><p>For now Fisgaclip is an app for Windows 10 and 11. It analyzes and downloads content from any platform by link, but it only runs on a Windows computer.</p></details>
+        <details><summary>How do I get Pro after paying?</summary><p>Right away. Open the app, go to Settings › Account › “I already subscribed — activate” and enter the purchase email and the order code from the Kiwify email.</p></details>
+        <details><summary>Can I use it on more than one computer?</summary><p>Yes, each subscription works on up to 2 computers. Got a new PC? Deactivate the old one (Settings › Account) and activate the new one.</p></details>
+        <details><summary>Do I need internet all the time?</summary><p>To download and analyze, yes. The subscription check stays valid for up to 7 days without internet.</p></details>
+        <details><summary>How do I cancel?</summary><p>From your Kiwify customer area (link in the purchase email), whenever you want. Pro stays active until the end of the period you already paid for.</p></details>
+        <details><summary>Windows showed a warning when installing. Is it safe?</summary><p>Yes. Fisgaclip is new and Windows SmartScreen is still “getting to know” the app. If the warning appears, click “More info” › “Run anyway”. The installer doesn't ask for an administrator password. When a new version comes out, the app lets you know and you install it in one click.</p></details>
+        <details><summary>Which platforms are supported?</summary><p>YouTube (videos, Shorts, playlists and channels), TikTok, Instagram (Reels and posts), X, Twitch and over a thousand other video sites. Profile analysis works best on YouTube and TikTok.</p></details>
+        <details><summary>Can I try Best moments without subscribing?</summary><p>Yes. On the Free plan, you can try it on 3 videos, with up to 3 clips each, with no watermark. The trial works only once on this computer. A clip that fails or is canceled doesn't count.</p></details>
+        <details><summary>Which platforms does Best moments work on?</summary><p>It works best on YouTube, with videos and ended live streams. It isn't available for TikTok and Instagram links. The vertical clips come out ready for you to post on Shorts, TikTok and Reels.</p></details>
+        <details><summary>Can I see a frame of the clip before downloading?</summary><p>Yes, on Pro and in the free trial, for YouTube videos. In Best moments, each clip in the list shows a frame of the moment, so you can see the scene before downloading. The frame is the video's original picture, without the vertical framing and without captions. On other platforms, the list has no frames. If a clip's frame doesn't load, the clip stays in the list and you can download it normally.</p></details>
+        <details><summary>Can I choose how the vertical clip is framed?</summary><p>Yes, on Pro and in the free trial. In Best moments, with the “Fill the screen” option, choose L, C or R on each clip's row to frame it on the left, center or right. That way, someone off-center, like a podcast's second guest, doesn't get cut off. You choose the side and it applies to the whole clip: the framing doesn't follow whoever is speaking.</p></details>
+        <details><summary>What if the video has no captions?</summary><p>Captions come from the transcript YouTube already has for the video. Without a transcript, which includes everything from Twitch, the vertical clip comes out normally, but without captions.</p></details>
+        <details><summary>Does the app put a watermark on clips?</summary><p>No. Fisgaclip doesn't add a watermark.</p></details>
+        <details><summary>Can I download any video?</summary><p>Fisgaclip is an analysis and organization tool. Only download content that is yours, in the public domain or that you are allowed to use, and respect copyright and each platform's terms.</p></details>
+        <details><summary>What if something goes wrong?</summary><p>Use “Report a problem” inside the app: the message goes straight to our team with the technical details needed. The app also updates itself automatically when the platforms change.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" style="padding-top:40px">
+    <div class="wrap center">
+      <div class="eyebrow">Roadmap</div>
+      <h2>What we're thinking about for Fisgaclip</h2>
+      <p class="lead">These are the ideas we want to bring to clips. None of them has a date yet, and the list may change.</p>
+      <div class="roadmap" style="text-align:left">
+        <div class="card"><span class="idea">Idea</span><h3>Framing preview</h3><p>See how the vertical clip looks on the left, center or right before downloading, on YouTube and Twitch.</p></div>
+        <div class="card"><span class="idea">Idea</span><h3>Two people on screen</h3><p>One person on top and the other below in the vertical clip, for videos where both appear in the same shot.</p></div>
+        <div class="card"><span class="idea">Idea</span><h3>Your own line on the clip</h3><p>Write your own sentence to show at the top of the vertical clip.</p></div>
+        <div class="card"><span class="idea">Idea</span><h3>Your brand, if you want</h3><p>Put your logo or your @ on vertical clips and choose the caption color and font.</p></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--sub);margin:24px 0 0">Subscribe for what Fisgaclip already does today: this list shows ideas, not available features.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="final">
+        <h2 style="margin-top:0">Stop guessing. <span class="grad">Hook the virals.</span></h2>
+        <p class="lead">Start free now and subscribe to Pro whenever you want clips with no minute limit.</p>
+        <div class="cta-row">
+          <a class="btn btn-brand" href="https://pay.kiwify.com.br/OvbxfeK">Get Pro yearly</a>
+          <a class="btn btn-ghost" href="https://github.com/xhbarbosa/fisgaclip-releases/releases/latest/download/Fisgaclip-Setup.exe">Download free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="logo" style="font-size:16px"><span class="logo-mark" style="width:26px;height:26px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.5M4.6 7 8 10.3 11.4 7M3.5 13.2h9"/></svg></span>Fisgaclip</div>
+      <div style="display:flex;gap:22px;flex-wrap:wrap"><a href="terms.html">Terms of use and privacy</a><a href="#" id="cookie-open" hidden>Cookies</a><a href="#faq">FAQ</a><a href="#pricing">Pricing</a><a href="#roadmap">Roadmap</a><a href="../" hreflang="pt-BR" lang="pt-BR">Português</a></div>
+    </div>
+    <p class="legal">© 2026 Fisgaclip. Fisgaclip is not affiliated with, sponsored or endorsed by YouTube, Google, TikTok, ByteDance, Instagram, Meta, X or Twitch; these platform names are trademarks of their respective owners and appear here only to indicate compatibility. Only use the app with content you have the right to download. Payments processed by Kiwify.</p>
+  </div>
+</footer>
+
+<div class="cookie-bar" id="cookie-bar" role="dialog" aria-label="Cookie notice" hidden>
+  <p>We use Google measurement cookies to understand where visits come from and improve our ads. <a href="terms.html">Learn more</a></p>
+  <button class="btn btn-ghost btn-sm" id="cookie-no" type="button">Decline</button>
+  <button class="btn btn-brand btn-sm" id="cookie-yes" type="button">Accept</button>
+</div>
+
+</body>
+</html>

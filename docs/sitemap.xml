@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://xhbarbosa.github.io/fisgaclip-releases/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xhbarbosa.github.io/fisgaclip-releases/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xhbarbosa.github.io/fisgaclip-releases/en/"/>
+  </url>
+  <url>
+    <loc>https://xhbarbosa.github.io/fisgaclip-releases/en/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xhbarbosa.github.io/fisgaclip-releases/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xhbarbosa.github.io/fisgaclip-releases/en/"/>
   </url>
   <url>
     <loc>https://xhbarbosa.github.io/fisgaclip-releases/termos.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xhbarbosa.github.io/fisgaclip-releases/termos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xhbarbosa.github.io/fisgaclip-releases/en/terms.html"/>
+  </url>
+  <url>
+    <loc>https://xhbarbosa.github.io/fisgaclip-releases/en/terms.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xhbarbosa.github.io/fisgaclip-releases/termos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xhbarbosa.github.io/fisgaclip-releases/en/terms.html"/>
   </url>
 </urlset>
